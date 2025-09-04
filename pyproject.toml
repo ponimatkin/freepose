@@ -1,0 +1,98 @@
+[tool.poetry]
+name = "bop-toolkit-project"
+version = "1.0.0"
+description = "BOP Toolkit Project with Testing Infrastructure"
+authors = ["Tomas Hodan <tom.hodan@gmail.com>", "Martin Sundermeyer <Martin.Sundermeyer@dlr.de>"]
+license = "MIT"
+readme = "README.md"
+packages = [
+    {include = "src"},
+    {include = "bop_toolkit"}
+]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+scipy = "*"
+matplotlib = "*"
+imageio = "*"
+pypng = "*"
+PyOpenGL = "*"
+opencv-python = "*"
+Pillow = "*"
+vispy = "*"
+webdataset = "*"
+numpy = "*"
+trimesh = "*"
+scikit-learn = "*"
+pytz = "*"
+torch = ">=2.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.1"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = [
+    "-ra",
+    "-q",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=src",
+    "--cov=bop_toolkit",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80"
+]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Tests that take a long time to run"
+]
+
+[tool.coverage.run]
+source = ["tests"]
+omit = [
+    "*/tests/conftest.py",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/env/*",
+    "*/site-packages/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod"
+]
+precision = 2
+show_missing = true
+skip_covered = false
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"

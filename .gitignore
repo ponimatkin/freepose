@@ -171,3 +171,31 @@ cython_debug/
 
 # Slurm
 /slurm-*.out
+
+# Claude Code settings
+.claude/*
+
+# Additional testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+test-results.xml
+.tox/
+.nox/
+
+# IDE and editor files
+*.swp
+*.swo
+*~
+.vscode/
+*.sublime-*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
